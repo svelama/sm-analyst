@@ -1,0 +1,86 @@
+{
+  "mcpServers": {
+    "financial-data": {
+      "command": "node",
+      "args": ["./mcp-servers/financial-data-server.js"],
+      "description": "Access real-time and historical stock data",
+      "capabilities": [
+        "get_stock_price",
+        "get_historical_data",
+        "get_company_fundamentals",
+        "get_sector_data"
+      ]
+    },
+    "financial-news": {
+      "command": "node",
+      "args": ["./mcp-servers/news-server.js"],
+      "description": "Fetch financial news and market sentiment",
+      "capabilities": [
+        "search_news",
+        "get_company_news",
+        "analyze_sentiment"
+      ]
+    },
+    "data-apis": {
+      "description": "External API integrations (configure with your API keys)",
+      "providers": [
+        {
+          "name": "Alpha Vantage",
+          "endpoint": "https://www.alphavantage.co/query",
+          "capabilities": ["prices", "technical_indicators"],
+          "note": "Free tier available, set API_KEY env var"
+        },
+        {
+          "name": "IEX Cloud",
+          "endpoint": "https://cloud.iexapis.com",
+          "capabilities": ["stock_data", "company_info", "news"],
+          "note": "Requires paid API key"
+        },
+        {
+          "name": "Finnhub",
+          "endpoint": "https://finnhub.io/api",
+          "capabilities": ["quotes", "fundamentals", "news"],
+          "note": "Free tier available"
+        }
+      ]
+    }
+  },
+  "environment": {
+    "FINANCIAL_API_KEY": "${FINANCIAL_API_KEY}",
+    "NEWS_API_KEY": "${NEWS_API_KEY}",
+    "TIMEOUT": 30000
+  },
+  "tools": [
+    {
+      "name": "stock_price",
+      "description": "Get current stock price",
+      "input": {
+        "symbol": "string (e.g., AAPL)"
+      }
+    },
+    {
+      "name": "historical_data",
+      "description": "Get historical price data",
+      "input": {
+        "symbol": "string",
+        "from": "date (YYYY-MM-DD)",
+        "to": "date (YYYY-MM-DD)"
+      }
+    },
+    {
+      "name": "fundamentals",
+      "description": "Get company fundamentals",
+      "input": {
+        "symbol": "string"
+      }
+    },
+    {
+      "name": "market_news",
+      "description": "Search financial news",
+      "input": {
+        "query": "string",
+        "limit": "number"
+      }
+    }
+  ]
+}

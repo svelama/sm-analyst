@@ -1,0 +1,191 @@
+{
+  "// Description": "Stock Market Research Assistant Configuration",
+  
+  "// AI & Copilot Settings": null,
+  "[copilot]": {
+    "defaultAgent": "stock-analyst",
+    "model": "gpt-4",
+    "temperature": 0.7
+  },
+  
+  "stockResearch": {
+    "app_name": "Stock Market Research Assistant",
+    "version": "1.0",
+    "default_model": "gpt-4",
+    "models": {
+      "analysis": "gpt-4",
+      "quick_summary": "gpt-3.5-turbo",
+      "research_heavy": "claude-3.5-sonnet"
+    },
+    "agents": {
+      "default": "stock-analyst",
+      "available": ["stock-analyst", "market-researcher", "risk-analyst"]
+    },
+    "api_timeouts": {
+      "financial_data": 30000,
+      "market_news": 15000
+    }
+  },
+
+  "// Python Environment": null,
+  "[python]": {
+    "defaultInterpreterPath": "${workspaceFolder}/venv/bin/python",
+    "linting": {
+      "enabled": true,
+      "pylintEnabled": true,
+      "pylintArgs": ["--max-line-length=120"]
+    },
+    "formatting": {
+      "provider": "black",
+      "blackArgs": ["--line-length=120"]
+    }
+  },
+
+  "// Data Science & Analysis": null,
+  "[jupyter]": {
+    "enabled": true,
+    "defaultKernel": "python3"
+  },
+  "jupyter.kernels": {
+    "python3": {
+      "label": "Python 3",
+      "path": "${workspaceFolder}/venv/bin/python"
+    }
+  },
+
+  "// CSV & Data Files": null,
+  "[csv]": {
+    "editor.defaultFormatter": "janisdd.vscode-edit-csv",
+    "editor.formatOnSave": true,
+    "editor.columnCount": 5
+  },
+
+  "// File Associations": null,
+  "files.associations": {
+    "*.stock": "json",
+    "*.analysis": "markdown",
+    "*.research": "markdown"
+  },
+
+  "// Editor Settings": null,
+  "editor.rulers": [80, 120],
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one",
+    "editor.formatOnSave": true,
+    "editor.wordWrap": "on"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  "// File Organization": null,
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/*.pyc": true,
+    ".DS_Store": true
+  },
+
+  "// Search & Exclude": null,
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/venv": true,
+    "**/.git": true,
+    "**/cache": true
+  },
+
+  "// Git Settings": null,
+  "[git]": {
+    "ignoreLimitWarning": true
+  },
+  "git.autorefresh": true,
+
+  "// Extension Recommendations": null,
+  "extensions.recommendations": [
+    "ms-toolsai.jupyter",
+    "ms-python.python",
+    "ms-vscode.datawrangler",
+    "yzhang.markdown-all-in-one",
+    "Gruntfuggly.todo-tree",
+    "mhutchie.git-graph",
+    "janisdd.vscode-edit-csv",
+    "esbenp.prettier-vscode",
+    "GitHub.copilot",
+    "GitHub.copilot-chat"
+  ],
+
+  "// Terminal & Shell": null,
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.profiles.osx": {
+    "zsh": {
+      "path": "/bin/zsh",
+      "args": ["-l"]
+    }
+  },
+
+  "// Research Folders": null,
+  "research": {
+    "folders": {
+      "data": "./data",
+      "cache": "./cache",
+      "output": "./output",
+      "scripts": "./scripts"
+    }
+  },
+
+  "// Auto Save": null,
+  "files.autoSave": "onFocusChange",
+  "files.autoSaveDelay": 2000,
+
+  "// Theme & UI": null,
+  "workbench.colorTheme": "Dark 2026",
+  "workbench.activityBar.visible": true,
+
+  "// Copilot Chat Settings": null,
+  "github.copilot.chat.welcomeMessage": false,
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": false,
+    "markdown": true
+  },
+
+  "// Language Server": null,
+  "[python]": {
+    "analysis": {
+      "extraPaths": ["${workspaceFolder}/src"],
+      "diagnosticSeverityOverrides": {
+        "reportGeneralTypeIssues": "warning"
+      }
+    }
+  },
+
+  "// Custom Commands (for automation)": null,
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Run Stock Analysis",
+        "type": "shell",
+        "command": "python",
+        "args": ["./src/analyze.py"],
+        "group": "test"
+      },
+      {
+        "label": "Fetch Market Data",
+        "type": "shell",
+        "command": "python",
+        "args": ["./src/fetch_data.py"],
+        "group": "build"
+      },
+      {
+        "label": "Generate Report",
+        "type": "shell",
+        "command": "python",
+        "args": ["./src/generate_report.py"],
+        "group": "build"
+      }
+    ]
+  }
+}
